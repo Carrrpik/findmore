@@ -54,7 +54,7 @@
             text-shadow: 1px 1px 2px #000;
         }
 
-        /* ⬇️ СПИСОК БЕЗ КАРТИНОК ⬇️ */
+        /* ⬇️ СПИСОК: ПРОСТО ЗАЧЕРКИВАНИЕ ⬇️ */
         .target-item {
             display: flex; align-items: center; justify-content: center;
             background-color: rgba(216, 195, 165, 0.95); color: #2a1b10;
@@ -66,15 +66,13 @@
             text-align: center;
         }
         
-        /* ⬇️ ПОДСВЕТКА НАЙДЕННОГО ⬇️ */
         .target-item.found {
             background-color: rgba(107, 142, 35, 0.95); 
             color: #fff;
             text-decoration: line-through;
-            /* Свечение по краям */
-            box-shadow: 0 0 15px #7fa62b, inset 0 0 10px rgba(255,255,255,0.5); 
-            border-color: #7fa62b;
+            opacity: 0.7;
             transform: scale(0.95); 
+            box-shadow: 1px 1px 0px rgba(0,0,0,0.4); /* Убрали свечение, просто тень */
         }
 
         /* Контейнер для игры */
@@ -109,9 +107,18 @@
         .hidden-item {
             position: absolute; width: 70px; height: 70px; 
             z-index: 5;
+            transition: opacity 0.4s ease-out; /* Плавное исчезновение */
         }
         
         .hidden-item img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* ⬇️ СВЕЧЕНИЕ НА ИГРОВОМ ПОЛЕ ⬇️ */
+        .hidden-item.glowing img {
+            /* Делаем яркую зеленовато-желтую обводку (drop-shadow) */
+            filter: drop-shadow(0 0 15px #7fa62b) drop-shadow(0 0 25px #e6b97a);
+            transform: scale(1.3); /* Предмет чуть увеличивается при вспышке */
+            transition: transform 0.2s;
+        }
 
         /* Окно победы */
         #win-message {
@@ -125,52 +132,25 @@
         #win-message h2 { margin-top: 0; margin-bottom: 15px; font-size: 28px; }
         #win-message p { font-size: 20px; margin-bottom: 5px; color: #f4e4bc; white-space: nowrap; }
 
-        /* ⬇️ ИСПРАВЛЕННАЯ АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ ⬇️ */
+        /* ⬇️ АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ ⬇️ */
         @media (max-width: 768px) {
-            body { 
-                flex-direction: column; 
-                height: 100vh; 
-                height: 100dvh; /* Используем динамическую высоту для мобильных браузеров */
-            }
-            
-            /* Панель сверху — жестко фиксируем высоту */
+            body { flex-direction: column; height: 100vh; height: 100dvh; }
             #sidebar {
-                width: 100%; 
-                height: auto;
+                width: 100%; height: auto;
                 flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center;
                 padding: 10px; gap: 10px;
                 border-right: none; border-bottom: 3px solid #2a1b10;
-                flex-shrink: 0; /* Панель не сжимается */
+                flex-shrink: 0;
             }
             #sidebar h2 { display: none; } 
-            
-            .target-item { 
-                padding: 8px 12px; 
-                font-size: 14px; 
-                flex-grow: 1; /* Карточки растягиваются на всю ширину */
-            }
-            
-            /* Контейнер для игры */
-            #game-wrapper { 
-                flex-grow: 1; 
-                padding: 10px; 
-                width: 100%;
-                display: flex; justify-content: center; align-items: center;
-            }
-            
-            /* Жесткий квадрат */
+            .target-item { padding: 8px 12px; font-size: 14px; flex-grow: 1; }
+            #game-wrapper { flex-grow: 1; padding: 10px; display: flex; justify-content: center; align-items: center; }
             #game-area {
-                width: 100% !important; 
-                height: auto !important;
-                aspect-ratio: 1 / 1; /* Идеальный квадрат */
-                transform: none !important; 
-                border-width: 5px;
-                background-size: 100% 100% !important; 
+                width: 100% !important; height: auto !important;
+                aspect-ratio: 1 / 1; transform: none !important; 
+                border-width: 5px; background-size: 100% 100% !important; 
             }
-
-            #top-bar { 
-                top: 10px; padding: 5px 10px; font-size: 11px; gap: 5px; 
-            }
+            #top-bar { top: 10px; padding: 5px 10px; font-size: 11px; gap: 5px; }
             #win-message { padding: 20px; }
             #win-message h2 { font-size: 22px; }
             #win-message p { font-size: 16px; }
@@ -181,16 +161,9 @@
 
     <div id="sidebar">
         <h2>Что найти:</h2>
-        <!-- Убрали <img>, оставили только текст -->
-        <div class="target-item" id="target-key">
-            <span>Робо-мурка</span>
-        </div>
-        <div class="target-item" id="target-apple">
-            <span>Инь</span>
-        </div>
-        <div class="target-item" id="target-star">
-            <span>Янь</span>
-        </div>
+        <div class="target-item" id="target-key"><span>Робо-мурка</span></div>
+        <div class="target-item" id="target-apple"><span>Инь</span></div>
+        <div class="target-item" id="target-star"><span>Янь</span></div>
     </div>
 
     <div id="game-wrapper">
@@ -242,8 +215,22 @@
         };
 
         function findItem(id, element) {
-            element.style.display = "none"; 
+            // 1. Зачеркиваем в списке
             document.getElementById('target-' + id).classList.add('found'); 
+            
+            // 2. Включаем свечение на игровом поле
+            element.classList.add('glowing');
+            
+            // 3. Запрещаем повторные клики по этому предмету
+            element.onclick = null; 
+
+            // 4. Через 0.4 секунды (когда предмет посветился) убираем его
+            setTimeout(() => {
+                element.style.opacity = "0";
+                // Через еще 0.4 секунды (пока идет плавное исчезновение) убираем из потока
+                setTimeout(() => { element.style.display = "none"; }, 400);
+            }, 400);
+
             foundCount++;
             
             if (foundCount === totalItems) {
