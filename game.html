@@ -17,7 +17,7 @@
             display: flex;
             height: 100vh;
             overflow: hidden;
-            -webkit-tap-highlight-color: transparent; /* Убираем синюю рамку при клике на телефоне */
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* Слой с размытым фоном */
@@ -108,29 +108,24 @@
         .hidden-item {
             position: absolute; width: 70px; height: 70px; 
             z-index: 5;
-            /* Запрещаем любые трансформации и переходы для самого контейнера */
             transform: none !important; 
             transition: none !important;
         }
         
-        /* Фиксируем размер картинки намертво */
         .hidden-item img { 
             width: 70px; 
             height: 70px; 
             object-fit: contain; 
             display: block;
-            /* Запрещаем браузеру на телефоне реагировать на долгое нажатие */
             -webkit-touch-callout: none; 
             user-select: none; 
             -webkit-user-drag: none;
-            /* Плавный переход только для свечения */
             transition: filter 0.2s ease; 
         }
 
         /* ⬇️ СВЕЧЕНИЕ НАЙДЕННОГО ПРЕДМЕТА ⬇️ */
         .hidden-item.glowing img {
             filter: drop-shadow(0 0 15px #7fa62b) drop-shadow(0 0 25px #e6b97a);
-            /* Здесь НЕТ transform: scale, картинка не увеличивается */
         }
 
         /* Окно победы */
@@ -168,7 +163,6 @@
             #win-message h2 { font-size: 22px; }
             #win-message p { font-size: 16px; }
 
-            /* ⬇️ НА ТЕЛЕФОНЕ ДЕЛАЕМ ПРЕДМЕТЫ ЧУТЬ МЕНЬШЕ ⬇️ */
             .hidden-item { width: 50px; height: 50px; }
             .hidden-item img { width: 50px; height: 50px; }
         }
