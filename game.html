@@ -89,8 +89,7 @@
             transform-origin: center center;
             cursor: default;
         }
-
-        /* ⬇️ ВЕРХНЯЯ ПАНЕЛЬ С ТРЕМЯ ОВАЛАМИ ⬇️ */
+        
         #top-bar {
             position: absolute; 
             top: 20px; 
@@ -98,24 +97,24 @@
             width: 100%;
             padding: 0 20px;
             display: flex; 
-            justify-content: space-between; /* Распределяет элементы по краям и центру */
+            justify-content: space-between; 
             align-items: center;
             z-index: 100;
-            pointer-events: none; /* Чтобы панель не мешала кликать по предметам под ней */
+            pointer-events: none;
         }
 
         /* Стиль для каждого овала */
         .stat-badge {
             background-color: rgba(42, 27, 16, 0.9);
             padding: 8px 20px;
-            border-radius: 20px; /* Закругленные края (овал) */
+            border-radius: 20px; 
             border: 2px solid #e6b97a;
             font-size: 16px;
             color: #e6b97a;
             font-weight: bold;
             box-shadow: 0 4px 10px rgba(0,0,0,0.5);
             white-space: nowrap;
-            pointer-events: auto; /* Возвращаем кликабельность для самих плашек */
+            pointer-events: auto; 
         }
 
         .hidden-item {
@@ -201,7 +200,6 @@
     <div id="game-wrapper">
         <div id="game-area" onclick="handleMiss()">
             
-            <!-- ⬇️ НОВАЯ ВЕРХНЯЯ ПАНЕЛЬ ⬇️ -->
             <div id="top-bar">
                 <!-- Левый угол: Игрок -->
                 <div class="stat-badge" id="player-greeting">Игрок: ...</div>
