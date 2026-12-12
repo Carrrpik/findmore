@@ -108,16 +108,15 @@
         .hidden-item {
             position: absolute; width: 70px; height: 70px; 
             z-index: 5;
-            transition: all 0.3s ease; /* Плавный переход для свечения */
+            transition: filter 0.3s ease; /* Плавное появление свечения */
         }
         
         .hidden-item img { width: 100%; height: 100%; object-fit: contain; }
 
-        /* ⬇️ СВЕЧЕНИЕ НАЙДЕННОГО ПРЕДМЕТА ⬇️ */
+        /* ⬇️ СВЕЧЕНИЕ НАЙДЕННОГО ПРЕДМЕТА (без увеличения) ⬇️ */
         .hidden-item.glowing img {
-            /* Яркая обводка вокруг предмета */
             filter: drop-shadow(0 0 15px #7fa62b) drop-shadow(0 0 25px #e6b97a);
-            transform: scale(1.2); /* Он немного увеличивается, показывая, что найден */
+            /* Убрали transform: scale(1.2); */
         }
 
         /* Окно победы */
@@ -175,13 +174,14 @@
                 <span id="miss-display">Промахи: 0</span>
             </div>
 
-            <div class="hidden-item" style="top: 20%; left: 30%;" onclick="findItem('key', this)">
+            <!-- ⬇️ ДОБАВЛЕНО event.stopPropagation() ВО ВСЕ ПРЕДМЕТЫ ⬇️ -->
+            <div class="hidden-item" style="top: 20%; left: 30%;" onclick="event.stopPropagation(); findItem('key', this)">
                 <img src="robo.png" alt="Робо-мурка">
             </div>
-            <div class="hidden-item" style="top: 60%; left: 80%;" onclick="findItem('apple', this)">
+            <div class="hidden-item" style="top: 60%; left: 80%;" onclick="event.stopPropagation(); findItem('apple', this)">
                 <img src="in.png" alt="Инь">
             </div>
-            <div class="hidden-item" style="top: 80%; left: 15%;" onclick="findItem('star', this)">
+            <div class="hidden-item" style="top: 80%; left: 15%;" onclick="event.stopPropagation(); findItem('star', this)">
                 <img src="yan.png" alt="Янь">
             </div>
 
@@ -215,16 +215,9 @@
         };
 
         function findItem(id, element) {
-            // 1. Зачеркиваем в списке
             document.getElementById('target-' + id).classList.add('found'); 
-            
-            // 2. Включаем свечение на поле
             element.classList.add('glowing');
-            
-            // 3. Отключаем клики по этому предмету, чтобы не считался промах или повторное нажатие
             element.style.pointerEvents = "none"; 
-
-            // Предмет больше НЕ ИСЧЕЗАЕТ (убрано display: none и opacity)
 
             foundCount++;
             
