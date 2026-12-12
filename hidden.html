@@ -8,7 +8,6 @@
         body {
             margin: 0;
             height: 100vh;
-            /* ⬇️ ИЗМЕНЕНИЯ ЗДЕСЬ ⬇️ */
             position: relative; 
             overflow: hidden; 
             background-color: #3b2818;
@@ -20,14 +19,12 @@
             align-items: center;
         }
 
-        /* Слой с размытым фоном */
         body::before {
             content: "";
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background-image: url('fon2.jpg');
             background-repeat: repeat;
-            /* ⬇️ РАЗМЫТИЕ ⬇️ */
             filter: blur(5px); 
             z-index: -1; 
         }
