@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Найди предмет</title>
     <style>
         * { box-sizing: border-box; }
@@ -13,9 +13,9 @@
             background-color: #2c3e50;
             font-family: Arial, sans-serif;
             color: white;
-            display: flex; /* По умолчанию — две колонки */
+            display: flex;
             height: 100vh;
-            overflow: hidden; /* Чтобы ничего не вылезало за экран */
+            overflow: hidden; /* Запрещаем прокрутку всего окна */
         }
 
         /* Левая панель со списком */
@@ -27,7 +27,8 @@
             flex-direction: column;
             gap: 10px;
             border-right: 3px solid #f1c40f;
-            overflow-y: auto; /* Если предметов много, можно будет прокрутить */
+            overflow-y: auto;
+            flex-shrink: 0; /* Панель не сжимается */
         }
 
         #sidebar h2 {
@@ -45,6 +46,7 @@
             padding: 8px;
             border-radius: 8px;
             gap: 10px;
+            transition: 0.3s;
         }
         
         .target-item.found {
@@ -62,22 +64,36 @@
             padding: 2px;
         }
 
-        /* Правая часть с игрой */
-        #game-area {
+        /* Контейнер, который центрирует игру */
+        #game-wrapper {
             flex-grow: 1;
+            display: flex;
+            justify-content: center; /* Центрируем по горизонтали */
+            align-items: center;     /* Центрируем по вертикали */
+            background-color: #1a252f; /* Темный фон вокруг игры */
+            overflow: hidden; 
+        }
+
+        /* Сама игра строго 1000х1000 */
+        #game-area {
             position: relative;
+            width: 1000px;
+            height: 1000px;
             background-image: url('fon.jpg');
-            background-size: cover;
+            background-size: 1000px 1000px; /* Жестко задаем размер фона */
             background-position: center;
-            overflow: hidden;
+            background-repeat: no-repeat;
+            /* Масштабируем всю игру, если экран меньше 1000px */
+            transform-origin: center center;
         }
 
         .hidden-item {
             position: absolute;
-            width: 50px;
-            height: 50px;
+            width: 60px; /* Чуть увеличил, чтобы лучше видно было на фоне */
+            height: 60px;
             cursor: pointer;
             transition: transform 0.2s;
+            /* Предметы теперь привязаны к координатам картинки 1000х1000 */
         }
 
         .hidden-item img {
@@ -87,6 +103,10 @@
             filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));
         }
 
+        .hidden-item:hover {
+            transform: scale(1.2);
+        }
+
         #win-message {
             display: none;
             position: absolute;
@@ -94,50 +114,50 @@
             left: 50%;
             transform: translate(-50%, -50%);
             background-color: rgba(39, 174, 96, 0.95);
-            padding: 20px 30px;
+            padding: 20px 40px;
             border-radius: 15px;
-            font-size: 24px;
+            font-size: 30px;
             font-weight: bold;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
-        /* ⬇️ ВОТ ЗДЕСЬ МАГИЯ ДЛЯ ТЕЛЕФОНОВ ⬇️ */
+        /* Адаптация для телефонов (панель сворачивается) */
         @media (max-width: 768px) {
             body {
-                flex-direction: column; /* Меняем направление: теперь сверху вниз */
+                flex-direction: column;
             }
 
             #sidebar {
-                width: 100%; /* Панель на всю ширину */
+                width: 100%;
                 height: auto;
-                max-height: 40vh; /* Панель занимает не больше 40% высоты экрана */
+                max-height: 25vh; /* Панель занимает 25% высоты */
+                flex-direction: row; 
+                flex-wrap: wrap;
+                justify-content: center;
                 border-right: none;
                 border-bottom: 3px solid #f1c40f;
-                flex-direction: row; /* Предметы встают в ряд */
-                flex-wrap: wrap; /* Если не влезают, переносятся */
-                justify-content: center;
             }
 
             #sidebar h2 {
-                width: 100%; /* Заголовок на всю ширину */
+                width: 100%;
                 margin-bottom: 5px;
+                font-size: 16px;
             }
 
             .target-item {
-                flex-direction: column; /* Картинка над текстом */
-                text-align: center;
+                flex-direction: column;
                 padding: 5px;
                 font-size: 12px;
             }
 
             .target-item img {
-                width: 30px;
-                height: 30px;
+                width: 25px;
+                height: 25px;
             }
 
-            #game-area {
-                height: 60vh; /* Игра занимает оставшиеся 60% экрана */
+            #game-wrapper {
+                height: 75vh; /* Игра занимает остальные 75% */
             }
         }
     </style>
@@ -163,21 +183,23 @@
         </div>
     </div>
 
-    <div id="game-area">
-        <!-- Координаты top и left в процентах, чтобы предметы были видны и на телефоне -->
-        <div class="hidden-item" style="top: 10%; left: 20%;" onclick="findItem('key', this)">
-            <img src="robo.png" alt="Робо-мурка">
-        </div>
+    <div id="game-wrapper">
+        <div id="game-area">
+            <!-- Тут координаты top и left считаются от размеров 1000х1000 -->
+            <div class="hidden-item" style="top: 150px; left: 200px;" onclick="findItem('key', this)">
+                <img src="robo.png" alt="Робо-мурка">
+            </div>
 
-        <div class="hidden-item" style="top: 50%; left: 60%;" onclick="findItem('apple', this)">
-            <img src="in.png" alt="Инь">
-        </div>
+            <div class="hidden-item" style="top: 500px; left: 700px;" onclick="findItem('apple', this)">
+                <img src="in.png" alt="Инь">
+            </div>
 
-        <div class="hidden-item" style="top: 80%; left: 30%;" onclick="findItem('star', this)">
-            <img src="yan.png" alt="Янь">
-        </div>
+            <div class="hidden-item" style="top: 800px; left: 300px;" onclick="findItem('star', this)">
+                <img src="yan.png" alt="Янь">
+            </div>
 
-        <div id="win-message">🎉 Вы нашли всё!</div>
+            <div id="win-message">🎉 Вы нашли всё!</div>
+        </div>
     </div>
 
     <script>
@@ -192,6 +214,26 @@
                 document.getElementById('win-message').style.display = "block";
             }
         }
+
+        // ⬇️ ЭТА ФУНКЦИЯ АВТОМАТИЧЕСКИ УМЕНЬШАЕТ ИГРУ, ЕСЛИ ЭКРАН МЕНЬШЕ 1000px ⬇️
+        function scaleGame() {
+            const wrapper = document.getElementById('game-wrapper');
+            const gameArea = document.getElementById('game-area');
+            
+            // Берем реальные размеры контейнера
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+            
+            // Считаем, во сколько раз нужно уменьшить картинку 1000x1000, чтобы она влезла
+            const scale = Math.min(w / 1000, h / 1000);
+            
+            // Применяем масштаб
+            gameArea.style.transform = `scale(${scale})`;
+        }
+
+        // Запускаем при загрузке страницы и при изменении размера окна
+        window.addEventListener('resize', scaleGame);
+        window.addEventListener('load', scaleGame);
     </script>
 
 </body>
