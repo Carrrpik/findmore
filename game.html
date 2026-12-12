@@ -10,7 +10,6 @@
         body {
             margin: 0;
             padding: 0;
-            /* ⬇️ ИЗМЕНЕНИЯ ЗДЕСЬ ⬇️ */
             position: relative;
             background-color: #3b2818; 
             
@@ -29,7 +28,7 @@
             background-image: url('fon2.jpg');
             background-repeat: repeat;
             /* ⬇️ РАЗМЫТИЕ ⬇️ */
-            filter: blur(6px); /* Немного сильнее, чтобы не отвлекать от игры */
+            filter: blur(6px); 
             z-index: -1; 
         }
 
@@ -159,11 +158,12 @@
     </div>
 
     <div id="game-wrapper">
-        <div id="game-area">
+        <div id="game-area" onclick="handleMiss()">
             
-            <div id="top-bar">
+             <div id="top-bar">
                 <span id="player-greeting">Игрок: ...</span>
                 <span id="timer-display">Время: 00:00</span>
+                <span id="miss-display">Промахи: 0</span> -->
             </div>
 
             <div class="hidden-item" style="top: 200px; left: 300px;" onclick="findItem('key', this)">
@@ -185,6 +185,7 @@
 
     <script>
         let foundCount = 0;
+        let missCount = 0; 
         const totalItems = 3;
         let seconds = 0;
         let timerInterval;
@@ -216,6 +217,14 @@
                 document.getElementById('result-text').innerText = `Ваше время: ${timeString}`;
                 document.getElementById('win-message').style.display = "block";
             }
+        }
+        
+        function handleMiss() {
+            // Если окно победы уже открыто, клики не считаем
+            if (document.getElementById('win-message').style.display === "block") return;
+            
+            missCount++;
+            document.getElementById('miss-display').innerText = `Промахи: ${missCount}`;
         }
 
         function scaleGame() {
