@@ -10,19 +10,37 @@
         body {
             margin: 0;
             padding: 0;
-            /* Темно-коричневый фон, как обшивка вагона */
             background-color: #3b2818; 
-            font-family: 'Georgia', serif; /* Шрифт с засечками для атмосферы */
-            color: #f4e4bc; /* Цвет старой бумаги */
+            font-family: 'Georgia', serif;
+            color: #f4e4bc;
             display: flex;
             height: 100vh;
             overflow: hidden;
         }
 
-        /* Левая панель - "Табличка" */
+        /* Верхняя панель с таймером */
+        #top-bar {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(42, 27, 16, 0.95);
+            padding: 10px 30px;
+            border-radius: 20px;
+            border: 2px solid #e6b97a;
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+            font-size: 18px;
+            color: #e6b97a;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        /* Левая панель */
         #sidebar {
             width: 280px;
-            /* Имитация деревянной панели с двойной рамкой */
             background-color: #4a3320;
             border-right: 8px solid #2a1b10;
             border-left: 4px solid #6b4c30;
@@ -32,7 +50,8 @@
             gap: 15px;
             overflow-y: auto;
             flex-shrink: 0;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.5); /* Объемная тень внутри */
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            z-index: 10;
         }
 
         #sidebar h2 {
@@ -42,30 +61,26 @@
             color: #e6b97a;
             text-transform: uppercase;
             letter-spacing: 1px;
-            /* Эффект старинной вывески */
             border-bottom: 2px dashed #8b6335;
             padding-bottom: 15px;
             text-shadow: 1px 1px 2px #000;
         }
 
-        /* Карточки предметов в виде билетов/бирж */
         .target-item {
             display: flex;
             align-items: center;
-            background-color: #d8c3a5; /* Цвет старой бумаги */
-            color: #2a1b10; /* Темный текст */
+            background-color: #d8c3a5;
+            color: #2a1b10;
             padding: 10px 15px;
             border-radius: 4px;
             gap: 15px;
             transition: 0.3s;
-            /* Рамка билета */
             border: 2px solid #2a1b10;
             box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
         }
         
-        /* Состояние "найдено" */
         .target-item.found {
-            background-color: #6b8e23; /* Болотно-зеленый, как печать "Оплачено" */
+            background-color: #6b8e23;
             color: #fff;
             text-decoration: line-through;
             opacity: 0.6;
@@ -77,37 +92,31 @@
             width: 45px;
             height: 45px;
             object-fit: contain;
-            background-color: #fff; /* Белый фон для картинки, чтобы выделялась */
+            background-color: #fff;
             border-radius: 4px;
             border: 1px solid #8b6335;
             padding: 2px;
         }
 
-        /* Контейнер для центрирования игры */
+        /* Контейнер для игры */
         #game-wrapper {
             flex-grow: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #1a1109; /* Темное пространство вокруг фото */
+            background-color: #1a1109;
             overflow: hidden; 
         }
 
-        /* Игровое поле 1000х1000 */
         #game-area {
             position: relative;
             width: 1000px;
             height: 1000px;
-            
-            /* СЮДА ВСТАВЬТЕ ВАШУ КАРТИНКУ ВАГОНА */
             background-image: url('fon.jpg'); 
             background-size: 1000px 1000px; 
             background-position: center;
             background-repeat: no-repeat;
-            
             transform-origin: center center;
-            
-            /* Делаем красивую рамку для фото */
             border: 10px solid #4a3320;
             box-shadow: 0 0 30px rgba(0,0,0,0.9);
         }
@@ -118,8 +127,8 @@
             height: 70px;
             cursor: pointer;
             transition: transform 0.2s;
-            /* Тень вокруг предмета, чтобы сливался с фото, но был заметен при взгляде */
             filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.7));
+            z-index: 5;
         }
 
         .hidden-item img {
@@ -129,34 +138,51 @@
         }
 
         .hidden-item:hover {
-            transform: scale(1.15) rotate(5deg); /* При наведении предмет чуть поворачивается */
+            transform: scale(1.15) rotate(5deg);
         }
 
+        /* Итоговое окно */
         #win-message {
             display: none;
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background-color: rgba(74, 51, 32, 0.95);
+            background-color: rgba(74, 51, 32, 0.98);
             color: #e6b97a;
-            padding: 30px 60px;
+            padding: 40px 60px;
             border-radius: 10px;
             font-size: 36px;
             font-weight: bold;
             text-align: center;
             border: 4px solid #e6b97a;
             box-shadow: 0 10px 40px rgba(0,0,0,0.9);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            z-index: 200;
+            min-width: 300px;
         }
+
+        #win-message h2 { margin-top: 0; margin-bottom: 20px; }
+        #win-message p { font-size: 24px; margin-bottom: 30px; color: #f4e4bc; }
+
+        .restart-btn {
+            padding: 15px 30px;
+            background-color: #6b8e23;
+            color: white;
+            border: 2px solid #2a1b10;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
+            transition: 0.2s;
+        }
+        .restart-btn:hover { background-color: #7fa62b; transform: translateY(-2px); }
 
         /* Адаптация для телефонов */
         @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-
+            body { flex-direction: column; }
+            #top-bar { top: 10px; padding: 5px 15px; font-size: 14px; gap: 15px; }
             #sidebar {
                 width: 100%;
                 height: auto;
@@ -169,35 +195,24 @@
                 padding: 10px;
                 gap: 10px;
             }
-
-            #sidebar h2 {
-                width: 100%;
-                margin-bottom: 0;
-                font-size: 16px;
-                padding-bottom: 5px;
-            }
-
-            .target-item {
-                flex-direction: column;
-                padding: 5px;
-                font-size: 12px;
-                gap: 5px;
-            }
-
-            .target-item img {
-                width: 30px;
-                height: 30px;
-            }
-
-            #game-wrapper {
-                height: 75vh; 
-            }
+            #sidebar h2 { width: 100%; margin-bottom: 0; font-size: 16px; padding-bottom: 5px; }
+            .target-item { flex-direction: column; padding: 5px; font-size: 12px; gap: 5px; }
+            .target-item img { width: 30px; height: 30px; }
+            #game-wrapper { height: 75vh; }
+            #win-message { padding: 20px 30px; font-size: 24px; width: 90%; }
+            #win-message p { font-size: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Табличка слева -->
+    <!-- Верхняя панель -->
+    <div id="top-bar">
+        <span id="player-greeting">Игрок: ...</span>
+        <span id="timer-display">Время: 00:00</span>
+    </div>
+
+    <!-- Левая панель -->
     <div id="sidebar">
         <h2>Что найти:</h2>
         
@@ -221,7 +236,6 @@
     <div id="game-wrapper">
         <div id="game-area">
             
-            <!-- Координаты в пикселях от 0 до 1000 -->
             <div class="hidden-item" style="top: 200px; left: 300px;" onclick="findItem('key', this)">
                 <img src="robo.png" alt="Робо-мурка">
             </div>
@@ -234,41 +248,72 @@
                 <img src="yan.png" alt="Янь">
             </div>
 
-            <div id="win-message">Билет найден!</div>
+            <!-- Итоговая табличка -->
+            <div id="win-message">
+                <h2>🎉 Вы всё нашли!</h2>
+                <p id="result-text"></p>
+                <button onclick="goHome()" class="restart-btn">В главное меню</button>
+            </div>
         </div>
     </div>
 
     <script>
         let foundCount = 0;
         const totalItems = 3;
+        let seconds = 0;
+        let timerInterval;
+
+        // Запуск при загрузке страницы
+        window.onload = function() {
+            scaleGame();
+            
+            // Берем имя из памяти (если пусто — пишем "Гость")
+            const name = localStorage.getItem('playerName') || 'Гость';
+            document.getElementById('player-greeting').innerText = `Игрок: ${name}`;
+
+            // Включаем таймер
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                document.getElementById('timer-display').innerText = 
+                    `Время: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        };
 
         function findItem(id, element) {
-            element.style.display = "none"; // Прячем предмет
-            document.getElementById('target-' + id).classList.add('found'); // Закрашиваем билет
+            element.style.display = "none"; // Прячем предмет на фоне
+            document.getElementById('target-' + id).classList.add('found'); // Красим карточку
             foundCount++;
             
+            // Если нашли всё:
             if (foundCount === totalItems) {
-                // Меняем текст победы на атмосферный
-                document.getElementById('win-message').style.display = "block"; 
+                clearInterval(timerInterval); // Стоп таймер
+                
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                const timeString = `${mins} мин ${secs} сек`;
+                
+                // Пишем время в итоговое окно и показываем его
+                document.getElementById('result-text').innerText = `Ваше время: ${timeString}`;
+                document.getElementById('win-message').style.display = "block";
             }
         }
 
-        // Умное масштабирование под любой экран
+        function goHome() {
+            window.location.href = 'index.html'; // Возврат на стартовую
+        }
+
         function scaleGame() {
             const wrapper = document.getElementById('game-wrapper');
             const gameArea = document.getElementById('game-area');
-            
             const w = wrapper.clientWidth;
             const h = wrapper.clientHeight;
-            
-            // Вычитаем размер рамки, чтобы она не обрезалась
             const scale = Math.min(w / 1000, h / 1000) * 0.95; 
-            
             gameArea.style.transform = `scale(${scale})`;
         }
 
         window.addEventListener('resize', scaleGame);
-        window.addEventListener('load', scaleGame);
     </script>
 
 </body>
