@@ -18,26 +18,6 @@
             overflow: hidden;
         }
 
-        /* Верхняя панель с таймером */
-        #top-bar {
-            position: absolute;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(42, 27, 16, 0.95);
-            padding: 10px 30px;
-            border-radius: 20px;
-            border: 2px solid #e6b97a;
-            display: flex;
-            gap: 30px;
-            z-index: 100;
-            font-size: 18px;
-            color: #e6b97a;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-            white-space: nowrap;
-        }
-
         /* Левая панель */
         #sidebar {
             width: 280px;
@@ -114,17 +94,36 @@
             width: 1000px;
             height: 1000px;
             background-image: url('fon.jpg'); 
-            background-size: 1000px 1000px; /* Картинка ровно 1000х1000, без искажений */
+            background-size: 1000px 1000px;
             background-position: center;
             background-repeat: no-repeat;
             border: 10px solid #4a3320;
             box-shadow: 0 0 30px rgba(0,0,0,0.9);
-            transform-origin: center center; /* Масштабируем от центра */
+            transform-origin: center center;
+        }
+
+        /* ⬇️ ТАЙМЕР ТЕПЕРЬ ВНУТРИ ИГРЫ (по центру 1000х1000) ⬇️ */
+        #top-bar {
+            position: absolute;
+            top: 20px; /* Отступ от верхнего края картинки */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(42, 27, 16, 0.95);
+            padding: 10px 30px;
+            border-radius: 20px;
+            border: 2px solid #e6b97a;
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+            font-size: 18px;
+            color: #e6b97a;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            white-space: nowrap;
         }
 
         .hidden-item {
             position: absolute;
-            /* Возвращаем пиксели для точного позиционирования на квадрате */
             width: 70px;  
             height: 70px; 
             cursor: pointer;
@@ -143,7 +142,7 @@
             transform: scale(1.15) rotate(5deg);
         }
 
-        /* ⬇️ ОКНО ПОБЕДЫ (Аккуратное, в одну строчку) ⬇️ */
+        /* ⬇️ ОКНО ПОБЕДЫ (без кнопки) ⬇️ */
         #win-message {
             display: none;
             position: absolute;
@@ -152,13 +151,13 @@
             transform: translate(-50%, -50%);
             background-color: rgba(74, 51, 32, 0.98);
             color: #e6b97a;
-            padding: 25px 40px;
+            padding: 30px 45px;
             border-radius: 10px;
             text-align: center;
             border: 4px solid #e6b97a;
             box-shadow: 0 10px 40px rgba(0,0,0,0.9);
             z-index: 200;
-            width: max-content; /* Ширина подстраивается под текст */
+            width: max-content; 
             max-width: 90%;
         }
 
@@ -170,30 +169,14 @@
         
         #win-message p { 
             font-size: 20px; 
-            margin-bottom: 20px; 
+            margin-bottom: 0; /* Убрали отступ снизу, так как кнопки больше нет */
             color: #f4e4bc; 
-            white-space: nowrap; /* Запрещаем перенос строк */
+            white-space: nowrap; 
         }
-
-        .restart-btn {
-            padding: 10px 25px;
-            background-color: #6b8e23;
-            color: white;
-            border: 2px solid #2a1b10;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
-            transition: 0.2s;
-        }
-        .restart-btn:hover { background-color: #7fa62b; transform: translateY(-2px); }
 
         /* Адаптация для телефонов */
         @media (max-width: 768px) {
             body { flex-direction: column; }
-            #top-bar { top: 10px; padding: 5px 15px; font-size: 14px; gap: 15px; }
             #sidebar {
                 width: 100%;
                 height: auto;
@@ -210,16 +193,11 @@
             .target-item { flex-direction: column; padding: 5px; font-size: 12px; gap: 5px; }
             .target-item img { width: 30px; height: 30px; }
             #game-wrapper { height: 75vh; }
+            #top-bar { top: 10px; padding: 5px 15px; font-size: 14px; gap: 15px; }
         }
     </style>
 </head>
 <body>
-
-    <!-- Верхняя панель -->
-    <div id="top-bar">
-        <span id="player-greeting">Игрок: ...</span>
-        <span id="timer-display">Время: 00:00</span>
-    </div>
 
     <!-- Левая панель -->
     <div id="sidebar">
@@ -245,7 +223,13 @@
     <div id="game-wrapper">
         <div id="game-area">
             
-            <!-- Координаты в пикселях (от 0 до 1000) -->
+            <!-- ⬇️ Таймер теперь здесь, он привязан к картинке ⬇️ -->
+            <div id="top-bar">
+                <span id="player-greeting">Игрок: ...</span>
+                <span id="timer-display">Время: 00:00</span>
+            </div>
+
+            <!-- Спрятанные предметы -->
             <div class="hidden-item" style="top: 200px; left: 300px;" onclick="findItem('key', this)">
                 <img src="robo.png" alt="Робо-мурка">
             </div>
@@ -262,7 +246,7 @@
             <div id="win-message">
                 <h2>🎉 Вы всё нашли!</h2>
                 <p id="result-text"></p>
-                <button onclick="goHome()" class="restart-btn">В главное меню</button>
+                <!-- Кнопка удалена -->
             </div>
         </div>
     </div>
@@ -274,7 +258,7 @@
         let timerInterval;
 
         window.onload = function() {
-            scaleGame(); // Запускаем умное масштабирование при загрузке
+            scaleGame();
 
             const name = localStorage.getItem('playerName') || 'Гость';
             document.getElementById('player-greeting').innerText = `Игрок: ${name}`;
@@ -305,12 +289,8 @@
             }
         }
 
-        function goHome() {
-            window.location.href = 'index.html'; 
-        }
+        // Удалена функция goHome(), так как кнопки больше нет
 
-        // Умное масштабирование: игра остается квадратной 1000х1000, 
-        // но уменьшается целиком, если экран меньше.
         function scaleGame() {
             const wrapper = document.getElementById('game-wrapper');
             const gameArea = document.getElementById('game-area');
@@ -318,7 +298,6 @@
             const w = wrapper.clientWidth;
             const h = wrapper.clientHeight;
             
-            // Берем меньшее значение (ширину или высоту) и немного уменьшаем (0.95) для отступов
             const scale = Math.min(w / 1000, h / 1000) * 0.95; 
             
             gameArea.style.transform = `scale(${scale})`;
