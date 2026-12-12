@@ -90,13 +90,32 @@
             cursor: default;
         }
 
+        /* ⬇️ ВЕРХНЯЯ ПАНЕЛЬ С ТРЕМЯ ОВАЛАМИ ⬇️ */
         #top-bar {
-            position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
-            background-color: rgba(42, 27, 16, 0.95); padding: 10px 20px;
-            border-radius: 20px; border: 2px solid #e6b97a;
-            display: flex; gap: 15px; z-index: 100; font-size: 16px;
-            color: #e6b97a; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            position: absolute; 
+            top: 20px; 
+            left: 0; 
+            width: 100%;
+            padding: 0 20px;
+            display: flex; 
+            justify-content: space-between; /* Распределяет элементы по краям и центру */
+            align-items: center;
+            z-index: 100;
+            pointer-events: none; /* Чтобы панель не мешала кликать по предметам под ней */
+        }
+
+        /* Стиль для каждого овала */
+        .stat-badge {
+            background-color: rgba(42, 27, 16, 0.9);
+            padding: 8px 20px;
+            border-radius: 20px; /* Закругленные края (овал) */
+            border: 2px solid #e6b97a;
+            font-size: 16px;
+            color: #e6b97a;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
             white-space: nowrap;
+            pointer-events: auto; /* Возвращаем кликабельность для самих плашек */
         }
 
         .hidden-item {
@@ -117,7 +136,7 @@
             filter: drop-shadow(0 0 15px #7fa62b) drop-shadow(0 0 25px #e6b97a);
         }
 
-        /* ⬇️ ИТОГОВОЕ ОКНО (ПРОТОКОЛ) ⬇️ */
+        /* ИТОГОВОЕ ОКНО */
         #win-message {
             display: none; position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%); 
@@ -129,17 +148,15 @@
         }
         #win-message h2 { margin-top: 0; margin-bottom: 20px; font-size: 28px; }
         
-        /* Стиль для строк со статистикой */
         #win-message p { 
             font-size: 18px; margin-bottom: 10px; color: #f4e4bc; 
             white-space: nowrap; text-align: left;
             border-bottom: 1px dashed #8b6335; padding-bottom: 5px;
         }
-        /* Убираем рамку у последней строки */
         #win-message p:last-child { border-bottom: none; margin-bottom: 0; }
-        
         .stat-value { color: #e6b97a; font-weight: bold; float: right; margin-left: 20px; }
 
+        /* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
         @media (max-width: 768px) {
             body { flex-direction: column; height: 100vh; height: 100dvh; }
             #sidebar {
@@ -157,10 +174,14 @@
                 aspect-ratio: 1 / 1; transform: none !important; 
                 border-width: 5px; background-size: 100% 100% !important; 
             }
-            #top-bar { top: 10px; padding: 5px 10px; font-size: 11px; gap: 5px; }
+            
+            /* Уменьшаем шрифт и отступы для овалов на телефоне */
+            #top-bar { top: 10px; padding: 0 10px; }
+            .stat-badge { padding: 5px 10px; font-size: 11px; border-width: 1px; }
+
             #win-message { padding: 20px; min-width: 280px; }
             #win-message h2 { font-size: 22px; }
-            #win-message p { font-size: 14px; white-space: normal; } /* Разрешаем перенос на телефоне */
+            #win-message p { font-size: 14px; white-space: normal; }
             .stat-value { float: none; display: block; margin-left: 0; text-align: right; }
 
             .hidden-item { width: 50px; height: 50px; }
@@ -180,10 +201,16 @@
     <div id="game-wrapper">
         <div id="game-area" onclick="handleMiss()">
             
-             <div id="top-bar">
-                <span id="player-greeting">Игрок: ...</span>
-                <span id="timer-display">Время: 00:00</span>
-                <span id="miss-display">Промахи: 0</span>
+            <!-- ⬇️ НОВАЯ ВЕРХНЯЯ ПАНЕЛЬ ⬇️ -->
+            <div id="top-bar">
+                <!-- Левый угол: Игрок -->
+                <div class="stat-badge" id="player-greeting">Игрок: ...</div>
+                
+                <!-- Центр: Время -->
+                <div class="stat-badge" id="timer-display">Время: 00:00</div>
+                
+                <!-- Правый угол: Промахи -->
+                <div class="stat-badge" id="miss-display">Промахи: 0</div>
             </div>
 
             <div class="hidden-item" style="top: 20%; left: 30%;" onclick="event.stopPropagation(); findItem('key', this)">
@@ -196,10 +223,9 @@
                 <img src="yan.png" alt="Янь">
             </div>
 
-
             <div id="win-message">
                 <h2>🎉 Обыск завершен! 🎉</h2>
-                <p>Сыщик: <span id="res-name" class="stat-value"></span></p>
+                <p>Искатель: <span id="res-name" class="stat-value"></span></p>
                 <p>ID: <span id="res-id" class="stat-value"></span></p>
                 <p>Время: <span id="res-time" class="stat-value"></span></p>
                 <p>Промахи: <span id="res-miss" class="stat-value"></span></p>
@@ -217,10 +243,10 @@
         window.onload = function() {
             scaleGame();
             
-            // Получаем имя и ID из памяти (переданные с главной страницы)
             const savedName = localStorage.getItem('playerName') || 'Гость';
             const savedId = localStorage.getItem('playerId') || 'Неизвестно';
             
+            // Выводим имя в левую плашку
             document.getElementById('player-greeting').innerText = `Игрок: ${savedName}`;
 
             timerInterval = setInterval(() => {
