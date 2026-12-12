@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход в игру</title>
+    <title>Открыть дверь вагон-ресторана</title>
     <style>
         body {
             margin: 0;
             height: 100vh;
             /* ⬇️ ИЗМЕНЕНИЯ ЗДЕСЬ ⬇️ */
             position: relative; 
-            overflow: hidden; /* Чтобы размытие не создавало прокрутку */
+            overflow: hidden; 
             background-color: #3b2818;
             
             font-family: 'Georgia', serif;
@@ -28,13 +28,13 @@
             background-image: url('fon2.jpg');
             background-repeat: repeat;
             /* ⬇️ РАЗМЫТИЕ ⬇️ */
-            filter: blur(5px); /* Можете поменять 5px на 3px или 10px по вкусу */
-            z-index: -1; /* Убираем фон ЗА контент */
+            filter: blur(5px); 
+            z-index: -1; 
         }
 
         .login-box {
-            background-color: rgba(74, 51, 32, 0.85); /* Сделали панель чуть прозрачной */
-            backdrop-filter: blur(2px); /* Легкое размытие прямо под панелью */
+            background-color: rgba(74, 51, 32, 0.85); 
+            backdrop-filter: blur(2px); 
             padding: 40px;
             border-radius: 10px;
             border: 4px solid #6b4c30;
@@ -42,7 +42,7 @@
             text-align: center;
             width: 90%;
             max-width: 400px;
-            z-index: 1; /* Панель поверх фона */
+            z-index: 1; 
         }
 
         h1 {
