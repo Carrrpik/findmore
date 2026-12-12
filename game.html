@@ -10,7 +10,11 @@
         body {
             margin: 0;
             padding: 0;
+            /* ⬇️ ФОН ДЕРЕВО ⬇️ */
+            background-image: url('fon2.jpg');
+            background-repeat: repeat;
             background-color: #3b2818; 
+            
             font-family: 'Georgia', serif;
             color: #f4e4bc;
             display: flex;
@@ -78,13 +82,13 @@
             padding: 2px;
         }
 
-        /* Контейнер для игры */
+        /* Контейнер для игры (прозрачный, чтобы дерево было видно) */
         #game-wrapper {
             flex-grow: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #1a1109;
+            /* background-color: #1a1109; — УБРАЛИ, теперь тут дерево */
             overflow: hidden; 
         }
 
@@ -102,10 +106,10 @@
             transform-origin: center center;
         }
 
-        /* ⬇️ ТАЙМЕР ТЕПЕРЬ ВНУТРИ ИГРЫ (по центру 1000х1000) ⬇️ */
+        /* Таймер внутри игры */
         #top-bar {
             position: absolute;
-            top: 20px; /* Отступ от верхнего края картинки */
+            top: 20px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(42, 27, 16, 0.95);
@@ -142,7 +146,7 @@
             transform: scale(1.15) rotate(5deg);
         }
 
-        /* ⬇️ ОКНО ПОБЕДЫ (без кнопки) ⬇️ */
+        /* Окно победы */
         #win-message {
             display: none;
             position: absolute;
@@ -169,7 +173,7 @@
         
         #win-message p { 
             font-size: 20px; 
-            margin-bottom: 0; /* Убрали отступ снизу, так как кнопки больше нет */
+            margin-bottom: 0; 
             color: #f4e4bc; 
             white-space: nowrap; 
         }
@@ -223,7 +227,7 @@
     <div id="game-wrapper">
         <div id="game-area">
             
-            <!-- ⬇️ Таймер теперь здесь, он привязан к картинке ⬇️ -->
+            <!-- Таймер внутри картинки -->
             <div id="top-bar">
                 <span id="player-greeting">Игрок: ...</span>
                 <span id="timer-display">Время: 00:00</span>
@@ -246,7 +250,6 @@
             <div id="win-message">
                 <h2>🎉 Вы всё нашли!</h2>
                 <p id="result-text"></p>
-                <!-- Кнопка удалена -->
             </div>
         </div>
     </div>
@@ -288,8 +291,6 @@
                 document.getElementById('win-message').style.display = "block";
             }
         }
-
-        // Удалена функция goHome(), так как кнопки больше нет
 
         function scaleGame() {
             const wrapper = document.getElementById('game-wrapper');
