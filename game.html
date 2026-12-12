@@ -178,6 +178,7 @@
 
             <div id="win-message">
                 <h2>🎉 Вы нашли предмет! 🎉</h2>
+                <p id="miss-text"></p>
                 <p id="result-text"></p>
             </div>
         </div>
@@ -204,7 +205,7 @@
             }, 1000);
         };
 
-        function findItem(id, element) {
+                function findItem(id, element) {
             element.style.display = "none"; 
             document.getElementById('target-' + id).classList.add('found'); 
             foundCount++;
@@ -214,7 +215,12 @@
                 const mins = Math.floor(seconds / 60);
                 const secs = seconds % 60;
                 const timeString = `${mins} мин ${secs} сек`;
+                
+                // Выводим время
                 document.getElementById('result-text').innerText = `Ваше время: ${timeString}`;
+                
+                document.getElementById('miss-text').innerText = `Промахов: ${missCount}`;
+                
                 document.getElementById('win-message').style.display = "block";
             }
         }
