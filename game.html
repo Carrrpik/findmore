@@ -16,7 +16,7 @@
             color: #f4e4bc;
             display: flex;
             height: 100vh;
-            overflow: hidden; /* Запрещаем прокрутку страницы */
+            overflow: hidden;
         }
 
         /* Слой с размытым фоном */
@@ -30,7 +30,7 @@
             z-index: -1; 
         }
 
-        /* Левая панель (на ПК) */
+        /* Левая панель */
         #sidebar {
             width: 280px;
             background-color: rgba(74, 51, 32, 0.9);
@@ -54,24 +54,27 @@
             text-shadow: 1px 1px 2px #000;
         }
 
+        /* ⬇️ СПИСОК БЕЗ КАРТИНОК ⬇️ */
         .target-item {
-            display: flex; align-items: center;
+            display: flex; align-items: center; justify-content: center;
             background-color: rgba(216, 195, 165, 0.95); color: #2a1b10;
-            padding: 10px 15px; border-radius: 4px; gap: 15px;
+            padding: 15px; border-radius: 4px;
             transition: 0.3s; border: 2px solid #2a1b10;
             box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
         }
         
+        /* ⬇️ ПОДСВЕТКА НАЙДЕННОГО ⬇️ */
         .target-item.found {
-            background-color: rgba(107, 142, 35, 0.95); color: #fff;
-            text-decoration: line-through; opacity: 0.7;
-            transform: scale(0.95); box-shadow: 1px 1px 0px rgba(0,0,0,0.4);
-        }
-
-        .target-item img {
-            width: 45px; height: 45px; object-fit: contain;
-            background-color: #fff; border-radius: 4px;
-            border: 1px solid #8b6335; padding: 2px;
+            background-color: rgba(107, 142, 35, 0.95); 
+            color: #fff;
+            text-decoration: line-through;
+            /* Свечение по краям */
+            box-shadow: 0 0 15px #7fa62b, inset 0 0 10px rgba(255,255,255,0.5); 
+            border-color: #7fa62b;
+            transform: scale(0.95); 
         }
 
         /* Контейнер для игры */
@@ -80,7 +83,7 @@
             align-items: center; overflow: hidden; z-index: 1;
         }
 
-        /* ⬇️ ИГРОВОЕ ПОЛЕ (Квадрат) ⬇️ */
+        /* ⬇️ ИГРОВОЕ ПОЛЕ ⬇️ */
         #game-area {
             position: relative; width: 1000px; height: 1000px;
             background-image: url('fon.jpg'); 
@@ -103,15 +106,12 @@
             white-space: nowrap;
         }
 
-        /* ⬇️ УБРАЛИ УВЕЛИЧЕНИЕ И КУРСОР ⬇️ */
         .hidden-item {
             position: absolute; width: 70px; height: 70px; 
             z-index: 5;
         }
         
         .hidden-item img { width: 100%; height: 100%; object-fit: contain; }
-        
-        /* Эффект увеличения полностью удален */
 
         /* Окно победы */
         #win-message {
@@ -125,37 +125,44 @@
         #win-message h2 { margin-top: 0; margin-bottom: 15px; font-size: 28px; }
         #win-message p { font-size: 20px; margin-bottom: 5px; color: #f4e4bc; white-space: nowrap; }
 
-        /* ⬇️ АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ ⬇️ */
+        /* ⬇️ ИСПРАВЛЕННАЯ АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ ⬇️ */
         @media (max-width: 768px) {
             body { 
                 flex-direction: column; 
-                height: 100vh; /* Жестко фиксируем высоту */
+                height: 100vh; 
+                height: 100dvh; /* Используем динамическую высоту для мобильных браузеров */
             }
             
-            /* Панель сверху */
+            /* Панель сверху — жестко фиксируем высоту */
             #sidebar {
                 width: 100%; 
-                max-height: 15vh; /* Ограничиваем высоту панели, чтобы она не съедала экран */
+                height: auto;
                 flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center;
-                padding: 5px; gap: 5px;
+                padding: 10px; gap: 10px;
                 border-right: none; border-bottom: 3px solid #2a1b10;
-                flex-shrink: 0; /* Запрещаем сжимать панель */
+                flex-shrink: 0; /* Панель не сжимается */
             }
-            #sidebar h2 { display: none; } /* Прячем заголовок на телефоне, чтобы сэкономить место */
-            .target-item { padding: 2px 5px; font-size: 11px; gap: 5px; }
-            .target-item img { width: 25px; height: 25px; }
+            #sidebar h2 { display: none; } 
+            
+            .target-item { 
+                padding: 8px 12px; 
+                font-size: 14px; 
+                flex-grow: 1; /* Карточки растягиваются на всю ширину */
+            }
             
             /* Контейнер для игры */
             #game-wrapper { 
-                flex-grow: 1; /* Игра занимает всё оставшееся место */
-                padding: 5px; 
+                flex-grow: 1; 
+                padding: 10px; 
+                width: 100%;
+                display: flex; justify-content: center; align-items: center;
             }
             
             /* Жесткий квадрат */
             #game-area {
-                /* Берем минимальное из 95% ширины и 95% высоты контейнера */
-                width: min(95vw, 95%) !important; 
-                height: min(95vw, 95%) !important;
+                width: 100% !important; 
+                height: auto !important;
+                aspect-ratio: 1 / 1; /* Идеальный квадрат */
                 transform: none !important; 
                 border-width: 5px;
                 background-size: 100% 100% !important; 
@@ -174,14 +181,15 @@
 
     <div id="sidebar">
         <h2>Что найти:</h2>
+        <!-- Убрали <img>, оставили только текст -->
         <div class="target-item" id="target-key">
-            <img src="robo.png" alt="Робо-мурка"><span>Робо-мурка</span>
+            <span>Робо-мурка</span>
         </div>
         <div class="target-item" id="target-apple">
-            <img src="in.png" alt="Инь"><span>Инь</span>
+            <span>Инь</span>
         </div>
         <div class="target-item" id="target-star">
-            <img src="yan.png" alt="Янь"><span>Янь</span>
+            <span>Янь</span>
         </div>
     </div>
 
