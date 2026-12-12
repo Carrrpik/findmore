@@ -108,23 +108,25 @@
             overflow: hidden; 
         }
 
+        /* ⬇️ ЖЕСТКИЙ КВАДРАТ 1000х1000 ⬇️ */
         #game-area {
             position: relative;
             width: 1000px;
             height: 1000px;
             background-image: url('fon.jpg'); 
-            background-size: 1000px 1000px; 
+            background-size: 1000px 1000px; /* Картинка ровно 1000х1000, без искажений */
             background-position: center;
             background-repeat: no-repeat;
-            transform-origin: center center;
             border: 10px solid #4a3320;
             box-shadow: 0 0 30px rgba(0,0,0,0.9);
+            transform-origin: center center; /* Масштабируем от центра */
         }
 
         .hidden-item {
             position: absolute;
-            width: 70px; 
-            height: 70px;
+            /* Возвращаем пиксели для точного позиционирования на квадрате */
+            width: 70px;  
+            height: 70px; 
             cursor: pointer;
             transition: transform 0.2s;
             filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.7));
@@ -141,7 +143,7 @@
             transform: scale(1.15) rotate(5deg);
         }
 
-        /* Итоговое окно */
+        /* ⬇️ ОКНО ПОБЕДЫ (Аккуратное, в одну строчку) ⬇️ */
         #win-message {
             display: none;
             position: absolute;
@@ -150,27 +152,36 @@
             transform: translate(-50%, -50%);
             background-color: rgba(74, 51, 32, 0.98);
             color: #e6b97a;
-            padding: 40px 60px;
+            padding: 25px 40px;
             border-radius: 10px;
-            font-size: 36px;
-            font-weight: bold;
             text-align: center;
             border: 4px solid #e6b97a;
             box-shadow: 0 10px 40px rgba(0,0,0,0.9);
             z-index: 200;
-            min-width: 300px;
+            width: max-content; /* Ширина подстраивается под текст */
+            max-width: 90%;
         }
 
-        #win-message h2 { margin-top: 0; margin-bottom: 20px; }
-        #win-message p { font-size: 24px; margin-bottom: 30px; color: #f4e4bc; }
+        #win-message h2 { 
+            margin-top: 0; 
+            margin-bottom: 15px; 
+            font-size: 28px; 
+        }
+        
+        #win-message p { 
+            font-size: 20px; 
+            margin-bottom: 20px; 
+            color: #f4e4bc; 
+            white-space: nowrap; /* Запрещаем перенос строк */
+        }
 
         .restart-btn {
-            padding: 15px 30px;
+            padding: 10px 25px;
             background-color: #6b8e23;
             color: white;
             border: 2px solid #2a1b10;
             border-radius: 5px;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             text-transform: uppercase;
@@ -199,8 +210,6 @@
             .target-item { flex-direction: column; padding: 5px; font-size: 12px; gap: 5px; }
             .target-item img { width: 30px; height: 30px; }
             #game-wrapper { height: 75vh; }
-            #win-message { padding: 20px 30px; font-size: 24px; width: 90%; }
-            #win-message p { font-size: 18px; }
         }
     </style>
 </head>
@@ -236,6 +245,7 @@
     <div id="game-wrapper">
         <div id="game-area">
             
+            <!-- Координаты в пикселях (от 0 до 1000) -->
             <div class="hidden-item" style="top: 200px; left: 300px;" onclick="findItem('key', this)">
                 <img src="robo.png" alt="Робо-мурка">
             </div>
@@ -263,15 +273,12 @@
         let seconds = 0;
         let timerInterval;
 
-        // Запуск при загрузке страницы
         window.onload = function() {
-            scaleGame();
-            
-            // Берем имя из памяти (если пусто — пишем "Гость")
+            scaleGame(); // Запускаем умное масштабирование при загрузке
+
             const name = localStorage.getItem('playerName') || 'Гость';
             document.getElementById('player-greeting').innerText = `Игрок: ${name}`;
 
-            // Включаем таймер
             timerInterval = setInterval(() => {
                 seconds++;
                 const mins = Math.floor(seconds / 60);
@@ -282,34 +289,38 @@
         };
 
         function findItem(id, element) {
-            element.style.display = "none"; // Прячем предмет на фоне
-            document.getElementById('target-' + id).classList.add('found'); // Красим карточку
+            element.style.display = "none"; 
+            document.getElementById('target-' + id).classList.add('found'); 
             foundCount++;
             
-            // Если нашли всё:
             if (foundCount === totalItems) {
-                clearInterval(timerInterval); // Стоп таймер
+                clearInterval(timerInterval); 
                 
                 const mins = Math.floor(seconds / 60);
                 const secs = seconds % 60;
                 const timeString = `${mins} мин ${secs} сек`;
                 
-                // Пишем время в итоговое окно и показываем его
                 document.getElementById('result-text').innerText = `Ваше время: ${timeString}`;
                 document.getElementById('win-message').style.display = "block";
             }
         }
 
         function goHome() {
-            window.location.href = 'index.html'; // Возврат на стартовую
+            window.location.href = 'index.html'; 
         }
 
+        // Умное масштабирование: игра остается квадратной 1000х1000, 
+        // но уменьшается целиком, если экран меньше.
         function scaleGame() {
             const wrapper = document.getElementById('game-wrapper');
             const gameArea = document.getElementById('game-area');
+            
             const w = wrapper.clientWidth;
             const h = wrapper.clientHeight;
+            
+            // Берем меньшее значение (ширину или высоту) и немного уменьшаем (0.95) для отступов
             const scale = Math.min(w / 1000, h / 1000) * 0.95; 
+            
             gameArea.style.transform = `scale(${scale})`;
         }
 
