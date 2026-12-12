@@ -66,7 +66,7 @@
             flex-grow: 1;
             position: relative;
             /* fon.jpg */
-            background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop'); 
+           background-image: url('fon.jpg');
             background-size: cover;
             background-position: center;
             overflow: hidden;
@@ -117,21 +117,21 @@
         <!-- Предмет 1: Робо-мурка -->
         <div class="target-item" id="target-key">
             <!-- robo.png -->
-            <img src="https://cdn-icons-png.flaticon.com/512/2889/2889676.png" alt="Робо-мурка">
+            <img src="robo.png" alt="Робо-мурка">
             <span>Робо-мурка</span>
         </div>
 
         <!-- Предмет 2: Инь -->
         <div class="target-item" id="target-apple">
-            <!-- in`.png -->
-            <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Инь">
+            <!-- in.png -->
+            <img src="in.png" alt="Инь">
             <span>Инь</span>
         </div>
 
         <!-- Предмет 3: Звезда -->
         <div class="target-item" id="target-star">
-            <!-- yan`.png -->
-            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Янь">
+            <!-- yan.png -->
+             <img src="yan.png" alt="Янь">
             <span>Звезда</span>
         </div>
     </div>
@@ -141,17 +141,17 @@
         
         <!-- Спрятанная Робо-мурка (измените top и left, чтобы двигать его) -->
         <div class="hidden-item" style="top: 20%; left: 30%;" onclick="findItem('key', this)">
-            <img src="https://cdn-icons-png.flaticon.com/512/2889/2889676.png" alt="Робо-мурка">
+            <img src="robo.png">
         </div>
 
         <!-- Спрятанный Инь -->
         <div class="hidden-item" style="top: 60%; left: 70%;" onclick="findItem('apple', this)">
-            <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Инь">
+            <img src="in.png">
         </div>
 
         <!-- Спрятанная Янь -->
         <div class="hidden-item" style="top: 80%; left: 15%;" onclick="findItem('star', this)">
-            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Янь">
+            <img src="yan.png">
         </div>
 
         <div id="win-message">🎉 Вы нашли всё!</div>
